@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FormMitra Docs — Android v2.2</title>
+<meta name="description" content="FormMitra Android v2.2 documentation: install, all 31 exam photo and signature presets, exact KB output, in-app camera, Sarkari jobs, privacy, troubleshooting and changelog." />
+<link rel="icon" href="/favicon.png" />
+<style>
+:root{--ink:#0b1f3a;--green:#00b67a;--deep:#007451;--line:#d9dfdc;--paper:#fafaf7;--muted:#475365;--display:"Sora",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+.wrap{width:min(1200px,90%);margin:auto}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:20}
+header .wrap{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand img{width:168px;display:block}nav{display:flex;align-items:center;gap:clamp(14px,3vw,38px);font-weight:550;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;background:#007653;color:#fff!important;text-decoration:none;font-weight:650;white-space:nowrap}
+.btn:hover{background:#005e43}
+.hero{padding:56px 0 8px}.badge{display:inline-block;background:#e7f7ef;color:#006b43;border:1px solid #bfe8d2;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;margin-bottom:18px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(38px,6vw,62px);margin:0 0 14px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px}h3{font-size:20px;margin:24px 0 6px}
+p,li{color:var(--muted)}a{color:var(--deep);font-weight:650}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:44px;padding:36px 0 80px;align-items:start}
+.toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.toc a{color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:550}
+.toc a:hover{background:#e7f7ef;color:var(--deep)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:22px;box-shadow:0 10px 28px rgba(11,31,58,.05)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-family:var(--display);letter-spacing:-.02em}td{color:var(--muted)}
+.tablewrap{overflow-x:auto}code{background:#eef2f0;padding:2px 6px;border-radius:6px;font-size:.92em}
+.note{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:14px 16px;color:#6b5410}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap}nav .hide{display:none}.hero{text-align:center}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/" aria-label="FormMitra home"><img src="/logo.png" alt="FormMitra" /></a>
+<nav aria-label="Docs">
+<a class="hide" href="/">Home</a><a class="hide" href="#presets">Presets</a><a class="hide" href="#troubleshooting">Troubleshooting</a>
+<a href="https://github.com/eliot-99/FormMitra" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="/download/FormMitra-v2.2.apk" download>Download APK · v2.2</a>
+</nav></div></header>
+
+<div class="wrap hero">
+<span class="badge">Android v2.2 · Current release</span>
+<h1>FormMitra documentation</h1>
+<p>Prepare exam-form photos and signatures at the exact pixel size, KB range and DPI your portal asks for, and track Sarkari job notices with official application links — all from one free Android app. Source code is public on <a href="https://github.com/eliot-99/FormMitra" target="_blank" rel="noopener">GitHub</a>.</p>
+</div>
+
+<div class="wrap layout">
+<aside class="toc" aria-label="On this page">
+<a href="#install">Install</a><a href="#features">Features</a><a href="#how">How it works</a>
+<a href="#presets">All 31 presets</a><a href="#camera">Camera &amp; permissions</a><a href="#jobs">Sarkari jobs</a>
+<a href="#privacy">Privacy</a><a href="#troubleshooting">Troubleshooting</a><a href="#changelog">Changelog</a>
+</aside>
+<main>
+<section class="card" id="install"><h2>Install</h2>
+<ol>
+<li>Tap <a href="/download/FormMitra-v2.2.apk" download>Download APK · v2.2</a> on your Android phone (Android 8.0 / API 26 or newer).</li>
+<li>Open the downloaded file. If Android asks, allow installation from your browser — this is the normal step for any APK installed outside the Play Store.</li>
+<li>Open FormMitra. On first open it explains the camera and notification permissions; you may allow them or continue without.</li>
+<li>Choose <strong>Jobs</strong>, <strong>Form Tools</strong> or <strong>History</strong> from the bottom bar.</li>
+</ol>
+<p>Updating: install the new APK over the old one. Your saved files, bookmarks and history stay in place.</p></section>
+
+<section class="card" id="features"><h2>Features</h2>
+<ul>
+<li><strong>Exact size, first time</strong> — output is fitted inside both the pixel dimensions and the KB range, with DPI metadata written into the file.</li>
+<li><strong>31 exam presets</strong> for West Bengal and national examinations, every value editable.</li>
+<li><strong>Sticky search and filters</strong> — the search bar (Form Tools) and search + category/qualification filters (Jobs) stay pinned at the top while you scroll.</li>
+<li><strong>In-app camera</strong> with front/back switch — no external camera app needed.</li>
+<li><strong>Aspect-locked crop</strong> with pinch, drag and rotate, face guide, brightness/contrast, background whitening and signature cleaning.</li>
+<li><strong>Validation screen</strong> confirming dimensions, KB and format before you upload.</li>
+<li><strong>Save and share</strong> to <code>Pictures/FormMitra</code>, plus a history of your last 30 files.</li>
+<li><strong>Sarkari jobs dashboard</strong> — open forms, closing-soon list, category chart, bookmarks and closing reminders.</li>
+<li><strong>Private by design</strong> — photo and signature processing happens on your phone and is never uploaded.</li>
+</ul></section>
+
+<section class="card" id="how"><h2>How it works</h2>
+<ol>
+<li><strong>Choose your examination</strong> in Form Tools, or tap “Make photo / Make signature” from a job notice. Check the required specification card.</li>
+<li><strong>Choose from gallery or take a photo</strong> with the built-in camera. For photos: plain white or light background, face straight, both ears visible, no shadows. For signatures: black or blue ink on white paper, sign large.</li>
+<li><strong>Crop and adjust</strong> inside the locked frame. Edit width, height, minimum KB and maximum KB only if your official notification states different requirements.</li>
+<li><strong>Create my file</strong>, check the confirmation screen, then save to gallery or share it to the application portal.</li>
+</ol>
+<p class="note"><strong>Always verify dimensions and KB limits against your current official notification.</strong> Specifications change between recruitment cycles. Where an official notice gives only centimetres or KB, FormMitra labels its pixel canvas as an editable starting value.</p></section>
+
+<section class="card" id="presets"><h2>All 31 presets</h2>
+<p>Specifications checked against official notices in December 2026. JPG output unless the preset says otherwise; PNG is available in the editor.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Examination</th><th>Document</th><th>Dimensions</th><th>File size</th><th>DPI</th></tr></thead>
+<tbody>
+<tr><td>SSC (CGL / CHSL / GD / MTS)</td><td>Signature</td><td>709 × 236 px</td><td>10–20 KB</td><td>300</td></tr>
+<tr><td>SSC photo (only if upload is asked)</td><td>Photo</td><td>350 × 450 px</td><td>20–50 KB</td><td>200</td></tr>
+<tr><td>WBPSC / WBCS / Miscellaneous / Clerkship</td><td>Photo</td><td>138 × 177 px</td><td>20–100 KB</td><td>100</td></tr>
+<tr><td>WBPSC / WBCS / Miscellaneous / Clerkship</td><td>Signature</td><td>138 × 59 px</td><td>10–20 KB</td><td>100</td></tr>
+<tr><td>WBSSC SLST / Non-Teaching</td><td>Photo + signature</td><td>350 × 516 px</td><td>30–60 KB</td><td>200</td></tr>
+<tr><td>WBBPE Primary TET / Primary Teacher</td><td>Photo</td><td>350 × 450 px</td><td>5–100 KB</td><td>200</td></tr>
+<tr><td>WBBPE Primary TET / Primary Teacher</td><td>Signature</td><td>350 × 100 px</td><td>5–100 KB</td><td>200</td></tr>
+<tr><td>WB Police Constable / SI (WBPRB)</td><td>Photo</td><td>138 × 177 px</td><td>10–50 KB</td><td>100</td></tr>
+<tr><td>WB Police Constable / SI (WBPRB)</td><td>Signature</td><td>350 × 63 px</td><td>5–20 KB</td><td>100</td></tr>
+<tr><td>Kolkata Police Constable / SI / Sergeant</td><td>Photo</td><td>138 × 177 px</td><td>10–50 KB</td><td>100</td></tr>
+<tr><td>Kolkata Police Constable / SI / Sergeant</td><td>Signature</td><td>350 × 63 px</td><td>5–20 KB</td><td>100</td></tr>
+<tr><td>WB Health Recruitment Board (WBHRB)</td><td>Photo</td><td>350 × 450 px</td><td>5–2000 KB</td><td>200</td></tr>
+<tr><td>WB Health Recruitment Board (WBHRB)</td><td>Signature</td><td>350 × 100 px</td><td>5–2000 KB</td><td>200</td></tr>
+<tr><td>WBSEDCL</td><td>Photo</td><td>413 × 531 px</td><td>80–200 KB</td><td>300</td></tr>
+<tr><td>WBSEDCL</td><td>Signature</td><td>709 × 236 px</td><td>80–200 KB</td><td>300</td></tr>
+<tr><td>ICDS Anganwadi (Paschim Bardhaman)</td><td>Photo</td><td>180 × 230 px</td><td>25–50 KB</td><td>200</td></tr>
+<tr><td>ICDS Anganwadi (Paschim Bardhaman)</td><td>Signature</td><td>160 × 70 px</td><td>10–20 KB</td><td>200</td></tr>
+<tr><td>IBPS / SBI Bank</td><td>Photo</td><td>200 × 230 px</td><td>20–50 KB</td><td>200</td></tr>
+<tr><td>IBPS / SBI Bank</td><td>Signature</td><td>140 × 60 px</td><td>10–20 KB</td><td>200</td></tr>
+<tr><td>IBPS / SBI Bank</td><td>Thumb impression</td><td>240 × 240 px</td><td>20–50 KB</td><td>200</td></tr>
+<tr><td>IBPS / SBI Bank</td><td>Declaration</td><td>800 × 400 px</td><td>50–100 KB</td><td>200</td></tr>
+<tr><td>UPSC (CSE / NDA / CDS)</td><td>Photo</td><td>600 × 600 px</td><td>20–200 KB</td><td>200</td></tr>
+<tr><td>UPSC (CSE / NDA / CDS)</td><td>Signature</td><td>400 × 400 px</td><td>20–100 KB</td><td>200</td></tr>
+<tr><td>RRB Railway (NTPC / Group D)</td><td>Signature</td><td>280 × 160 px</td><td>30–49 KB</td><td>200</td></tr>
+<tr><td>NTA NEET / JEE Main</td><td>Photo</td><td>350 × 450 px</td><td>10–200 KB</td><td>200</td></tr>
+<tr><td>NTA NEET / JEE Main</td><td>Signature</td><td>300 × 100 px</td><td>10–100 KB</td><td>200</td></tr>
+<tr><td>NEET fingers + thumbs</td><td>Thumb impression</td><td>800 × 600 px</td><td>50–200 KB</td><td>200</td></tr>
+<tr><td>Indian Passport</td><td>Photo</td><td>630 × 810 px</td><td>10–250 KB</td><td>300</td></tr>
+<tr><td>PAN Card (Protean / NSDL)</td><td>Photo</td><td>197 × 276 px</td><td>1–20 KB</td><td>200</td></tr>
+<tr><td>PAN Card (Protean / NSDL)</td><td>Signature</td><td>354 × 157 px</td><td>1–10 KB</td><td>200</td></tr>
+<tr><td>Custom size</td><td>Document</td><td>350 × 450 px</td><td>10–50 KB</td><td>200</td></tr>
+</tbody></table></div>
+<p>Not listed? Use <strong>Custom size</strong> and enter the exact pixels and KB range from your notification.</p></section>
+
+<section class="card" id="camera"><h2>Camera and permissions</h2>
+<ul>
+<li><strong>Camera</strong> — opens only when you tap “Take a photo”, inside FormMitra. There is no external camera-app handoff, so it works even on phones where other apps report “No camera app found”.</li>
+<li><strong>Notifications</strong> — used only for saved-job closing reminders (two days before the last date, 9 AM).</li>
+<li><strong>Photos</strong> — no broad photo-library permission is requested. Android's system picker lets you choose only the image you select.</li>
+<li><strong>Internet</strong> — used only for the jobs feed and official links. Photos and signatures are never uploaded.</li>
+</ul>
+<p>You may continue without allowing optional permissions and grant them later from Android Settings → Apps → FormMitra → Permissions.</p></section>
+
+<section class="card" id="jobs"><h2>Sarkari jobs</h2>
+<p>Browse current notices with a dashboard (forms open, closing in 7 days, total posts), a closing-soon list and a forms-by-category chart. Search stays pinned at the top with category filters (West Bengal, SSC, Bank, Railway, Police, Saved) and qualification filters (Madhyamik, 12th + Diploma, Graduate, Post Graduate) while you scroll.</p>
+<ul>
+<li>Every notice shows posts, qualification, important dates, fee and advertisement number.</li>
+<li>“Make photo” and “Make signature” buttons open the matching Form Tools preset directly.</li>
+<li>Apply buttons open the <strong>official website only</strong>. FormMitra never charges money and never submits an application on your behalf.</li>
+<li>Bookmark a job and tap “Remind me” for a closing reminder.</li>
+<li>The feed is checked daily against official WBPSC, SSC, IBPS, SBI, RRB, WB Police, Kolkata Police, WBSSC and WBBPE sources; a listing is published only after its official notice supplies a valid future last date.</li>
+</ul>
+<p class="note">Job details should always be confirmed in the official notification. Dates, eligibility and fees may change through a corrigendum.</p></section>
+
+<section class="card" id="privacy"><h2>Privacy</h2>
+<ul>
+<li>Photo and signature processing happens entirely on your phone; images are not uploaded, tracked or shared.</li>
+<li>No account, no sign-up, no advertising SDK.</li>
+<li>Internet access is used only for the jobs feed and official application links.</li>
+<li>History and bookmarks are stored only on your device.</li>
+<li>Background whitening is light-background cleanup on-device, not cloud AI background removal.</li>
+</ul></section>
+
+<section class="card" id="troubleshooting"><h2>Troubleshooting</h2>
+<h3>The portal still rejects my file</h3>
+<p>Compare the portal's stated pixels and KB with the preset — notices change every cycle. Edit the four numbers in the editor to match your notification exactly, recreate the file, and check the validation screen. Some portals also require a specific file name (for example UPSC <code>photo.jpg</code> / <code>signature.jpg</code>), which FormMitra sets automatically for those presets.</p>
+<h3>Camera does not open</h3>
+<p>Allow the camera permission in Android Settings → Apps → FormMitra → Permissions, then tap “Take a photo” again. The camera is built into FormMitra, so no separate camera app is required. You can always use “Choose from gallery” instead.</p>
+<h3>My signature looks faded or grey</h3>
+<p>Sign large with a black ballpoint pen on plain white paper in good light, then use the signature-clean option in the editor. Avoid signing in capital letters where the notice forbids it.</p>
+<h3>The jobs list looks old</h3>
+<p>Tap “Refresh job list” while online. Offline, FormMitra shows your saved list and says so. Closed notices are removed after their last date.</p>
+<h3>Reminders did not arrive</h3>
+<p>Allow notifications for FormMitra and check that battery optimisation is not blocking it. Reminders are set for 9 AM two days before the last date.</p>
+<h3>Where are my files saved?</h3>
+<p>In <code>Pictures/FormMitra</code> in your gallery, and in the app's History tab for quick sharing.</p></section>
+
+<section class="card" id="changelog"><h2>Changelog</h2>
+<h3>v2.2 — current</h3>
+<ul>
+<li>Every button icon now sits immediately left of its label, centred as one group.</li>
+<li>Sticky search in Form Tools and sticky search + filters in Jobs while scrolling.</li>
+<li>Full documentation page and public GitHub repository.</li>
+</ul>
+<h3>v2.1</h3>
+<ul>
+<li>In-app camera (fixes “No camera app found”), first-open permission onboarding.</li>
+<li>Custom matching-size dropdown, 31 presets including all major West Bengal examinations.</li>
+<li>Daily official-source jobs checking, compact cards, soft card shadows.</li>
+</ul>
+<h3>v2.0</h3>
+<ul>
+<li>Professional redesign: animated splash, jobs dashboard with charts, exact-size banner card.</li>
+</ul>
+<h3>v1.1</h3>
+<ul>
+<li>Sarkari jobs with search, filters, bookmarks and reminders added to Form Tools.</li>
+</ul>
+<p>Current release: <strong>FormMitra Android v2.2</strong> (<code>FormMitra-v2.2.apk</code>). Developer: <strong>Saptarshi Ghosh</strong>. Source: <a href="https://github.com/eliot-99/FormMitra" target="_blank" rel="noopener">github.com/eliot-99/FormMitra</a>.</p></section>
+</main>
+</div>
+
+<footer><div class="wrap">
+<span>© 2026 FormMitra · Android v2.2</span>
+<a href="/">Home</a>
+<a href="https://github.com/eliot-99/FormMitra" target="_blank" rel="noopener">GitHub</a>
+<span>Developer: Saptarshi Ghosh</span>
+<span>Made in India</span>
+</div></footer>
+</body>
+</html>
