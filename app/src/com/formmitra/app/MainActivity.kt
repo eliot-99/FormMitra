@@ -304,7 +304,7 @@ class MainActivity : Activity() {
         } else {
             bar.addView(logoLockup(36))
             // Version sits beside the lockup, vertically centred with it.
-            bar.addView(tv(" - V2.2", 15f, sub, true).apply {
+            bar.addView(tv(" - V2.3", 15f, sub, true).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 includeFontPadding = false
                 layoutParams = LinearLayout.LayoutParams(
@@ -343,9 +343,12 @@ class MainActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         shell.addView(bottomBar)
         setContentView(shell)
+        JobNotifications.scheduleChecks(this, runSoon = true)
         val openJobs = intent?.getBooleanExtra("openJobs", false) == true
         val shared = intent?.action == Intent.ACTION_SEND
-        if (shared) {
+        if (handleJobIntent(intent)) {
+            // Notification tap: open the exact job detail immediately.
+        } else if (shared) {
             showHome(); handleShareIntent(intent)
         } else {
             showSplash {
@@ -358,8 +361,22 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.getBooleanExtra("openJobs", false)) showJobs()
-        handleShareIntent(intent)
+        setIntent(intent)
+        if (!handleJobIntent(intent)) {
+            if (intent.getBooleanExtra("openJobs", false)) showJobs()
+            handleShareIntent(intent)
+        }
+    }
+
+    /** Deep link from a new-job or reminder notification to its exact detail. */
+    private fun handleJobIntent(intent: Intent?): Boolean {
+        val fromNotification = JobNotifications.jobFromIntent(intent) ?: return false
+        if (jobsCache.isEmpty()) {
+            jobsCache = try { Jobs.loadLocal(this) } catch (e: Exception) { emptyList() }
+        }
+        val job = jobsCache.firstOrNull { it.id == fromNotification.id } ?: fromNotification
+        showJobDetail(job)
+        return true
     }
 
 
@@ -481,7 +498,7 @@ class MainActivity : Activity() {
             tealSoft, tealDark))
         col.addView(permissionRow(
             "bell", "Notifications",
-            "Get a reminder before a saved job application closes. No promotional notifications.",
+            "Get a popup when a new Sarkari job arrives and a reminder before a saved application closes. No promotional notifications.",
             0xFFEAF0F7.toInt(), navy))
         col.addView(permissionRow(
             "image", "Photos",
@@ -1652,6 +1669,22 @@ class MainActivity : Activity() {
         return SimpleDateFormat("d MMM yyyy", Locale.ENGLISH).format(cal.time)
     }
 
+    private fun toggleJobAlert(job: Job): String {
+        if (job.daysLeft() < 0) return "Applications for this job are closed."
+        return if (Jobs.reminderSet(this, job.id)) {
+            Jobs.cancelReminder(this, job)
+            "Job alert turned off."
+        } else {
+            if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 77)
+            }
+            "Alert set. " + Jobs.scheduleReminder(this, job) +
+                ". You will also be notified if the last date changes."
+        }
+    }
+
     private fun showJobs() {
         if (jobsCache.isEmpty()) jobsCache = try { Jobs.loadLocal(this) } catch (e: Exception) { emptyList() }
         var category = "All"
@@ -1812,6 +1845,9 @@ class MainActivity : Activity() {
                     text = "Refreshing job list"; isEnabled = false
                     Thread {
                         val fresh = Jobs.fetchRemote(this@MainActivity)
+                        if (fresh != null) {
+                            JobNotifications.processFetched(this@MainActivity, fresh, notify = false)
+                        }
                         runOnUiThread {
                             if (fresh != null) {
                                 jobsCache = fresh
@@ -1899,8 +1935,34 @@ class MainActivity : Activity() {
                         setPadding(0, dp(10), 0, 0)
                     }
                     meta.addView(tv(if (j.posts == 1) "1 post" else "${j.posts} posts", 13f, ink, true))
-                    meta.addView(tv("   |   ${j.qualification}", 13f, sub))
-                    meta.addView(Space(this), LinearLayout.LayoutParams(0, 1, 1f))
+                    meta.addView(tv("   |   ${j.qualification}", 13f, sub).apply {
+                        maxLines = 1
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                    }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                    val alertOn = Jobs.reminderSet(this, j.id)
+                    val bell = LinearLayout(this).apply {
+                        gravity = Gravity.CENTER; isClickable = true
+                        tag = "job_alert_" + j.id
+                        background = rounded(if (alertOn) tealSoft else bg, 999)
+                        layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
+                        contentDescription = when {
+                            j.daysLeft() < 0 -> "Applications closed"
+                            alertOn -> "Job alert on"
+                            else -> "Set job alert"
+                        }
+                        addView(iconView(
+                            if (alertOn) "bell_filled" else "bell",
+                            when {
+                                j.daysLeft() < 0 -> sub
+                                alertOn -> tealDark
+                                else -> sub
+                            }, 24))
+                        setOnClickListener {
+                            toast(toggleJobAlert(j))
+                            render()
+                        }
+                    }
+                    meta.addView(bell)
                     val bm = LinearLayout(this).apply {
                         gravity = Gravity.CENTER; isClickable = true
                         layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
@@ -1919,6 +1981,10 @@ class MainActivity : Activity() {
                         if (j.fee == "No fee") "   |   No application fee" else "",
                         13f, if (j.daysLeft() in 0..3) red else sub, j.daysLeft() in 0..3)
                         .apply { setPadding(0, dp(4), 0, 0) })
+                    if (alertOn) {
+                        c.addView(tv("Alert on  •  Reminder and last-date updates",
+                            12f, tealDark, true).apply { setPadding(0, dp(5), 0, 0) })
+                    }
                     listWrap.addView(c)
                 }
                 listWrap.addView(tv("FormMitra shares information from official notices only. We never charge money and never submit an application on your behalf. Any website asking for an extra payment is not official.",
@@ -1939,6 +2005,9 @@ class MainActivity : Activity() {
         // silent background refresh once per opening
         Thread {
             val fresh = Jobs.fetchRemote(this)
+            if (fresh != null) {
+                JobNotifications.processFetched(this, fresh, notify = false)
+            }
             if (fresh != null && fresh != jobsCache) {
                 jobsCache = fresh
                 runOnUiThread { if (currentTab == "jobs") render() }
@@ -2066,21 +2135,14 @@ class MainActivity : Activity() {
             }
         })
         val remNow = Jobs.reminderSet(this, job.id)
-        actions.addView(ghostBtn(if (remNow) "Reminder on" else "Remind me", "bell").apply {
+        actions.addView(ghostBtn(
+            if (remNow) "Alert on" else "Set alert",
+            if (remNow) "bell_filled" else "bell"
+        ).apply {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 .apply { leftMargin = dp(6) }
             setOnClickListener {
-                if (Jobs.reminderSet(this@MainActivity, job.id)) {
-                    Jobs.cancelReminder(this@MainActivity, job)
-                    toast("Reminder cancelled.")
-                } else {
-                    if (Build.VERSION.SDK_INT >= 33 &&
-                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-                        PackageManager.PERMISSION_GRANTED) {
-                        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 77)
-                    }
-                    toast(Jobs.scheduleReminder(this@MainActivity, job))
-                }
+                toast(toggleJobAlert(job))
                 showJobDetail(job)
             }
         })
@@ -2203,7 +2265,21 @@ class IconView(context: android.content.Context, private val name: String, color
                     canvas.drawPath(pth, fill)
                 }
             }
-            "bell" -> { path(6f,16f, 6f,10f, 12f,4.5f, 18f,10f, 18f,16f, 20f,18.5f, 4f,18.5f, close = true); arc(9.5f,18f,14.5f,22f,15f,150f) }
+            "bell", "bell_filled" -> {
+                if (name == "bell_filled") {
+                    val bellPath = Path().apply {
+                        moveTo(x(6f), x(16f)); lineTo(x(6f), x(10f))
+                        lineTo(x(12f), x(4.5f)); lineTo(x(18f), x(10f))
+                        lineTo(x(18f), x(16f)); lineTo(x(20f), x(18.5f))
+                        lineTo(x(4f), x(18.5f)); close()
+                    }
+                    canvas.drawPath(bellPath, fill)
+                    circle(12f, 20f, 1.8f, true)
+                } else {
+                    path(6f,16f, 6f,10f, 12f,4.5f, 18f,10f, 18f,16f, 20f,18.5f, 4f,18.5f, close = true)
+                    arc(9.5f,18f,14.5f,22f,15f,150f)
+                }
+            }
             "refresh", "rotate" -> { arc(5f,5f,19f,19f,-40f,300f); path(19.5f,4f, 19.5f,9f, 14.5f,9f) }
             "reset" -> { arc(5f,5f,19f,19f,140f,300f); path(4.5f,4f, 4.5f,9f, 9.5f,9f) }
             "share" -> { circle(6f,12f,2.6f); circle(17.5f,5.5f,2.6f); circle(17.5f,18.5f,2.6f); line(8.3f,10.8f,15.2f,6.7f); line(8.3f,13.2f,15.2f,17.3f) }

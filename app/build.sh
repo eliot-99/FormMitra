@@ -12,9 +12,10 @@ mkdir -p build/classes build/gen build/dex dist
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/app-unsigned.apk -I "$JAR" --manifest AndroidManifest.xml \
   --java build/gen --min-sdk-version 26 --target-sdk-version 34 build/res.zip
+"$JDK/bin/javac" -cp "$JAR" -d build/classes $(find build/gen -name '*.java')
 java -cp "$GRADLE_LIB/kotlin-compiler-embeddable-2.0.20.jar:$GRADLE_LIB/kotlin-stdlib-2.0.20.jar:$GRADLE_LIB/annotations-24.0.1.jar:$GRADLE_LIB/kotlinx-coroutines-core-jvm-1.6.4.jar:$GRADLE_LIB/trove4j-1.0.20200330.jar" \
   org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
-  -classpath "$JAR:$GRADLE_LIB/kotlin-stdlib-2.0.20.jar" -jvm-target 1.8 -no-stdlib -no-reflect \
+  -classpath "$JAR:build/classes:$GRADLE_LIB/kotlin-stdlib-2.0.20.jar" -jvm-target 1.8 -no-stdlib -no-reflect \
   -d build/classes $(find src -name '*.kt') 2>&1 | grep -v '^warning:' || true
 test -f build/classes/com/formmitra/app/MainActivity.class
 "$BT/d8" --lib "$JAR" --min-api 26 --output build/dex \
@@ -39,5 +40,5 @@ if [ ! -f build/formmitra.keystore ]; then
 fi
 "$BT/apksigner" sign --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true \
   --v3-signing-enabled true --ks build/formmitra.keystore --ks-pass "pass:$FORMMITRA_KS_PASS" \
-  --key-pass "pass:$FORMMITRA_KEY_PASS" --out dist/FormMitra-v2.2.apk build/app-aligned.apk
-"$BT/apksigner" verify dist/FormMitra-v2.2.apk && ls -lh dist/FormMitra-v2.2.apk
+  --key-pass "pass:$FORMMITRA_KEY_PASS" --out dist/FormMitra-v2.3.apk build/app-aligned.apk
+"$BT/apksigner" verify dist/FormMitra-v2.3.apk && ls -lh dist/FormMitra-v2.3.apk

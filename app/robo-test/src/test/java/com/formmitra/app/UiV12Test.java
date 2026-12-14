@@ -129,7 +129,7 @@ public class UiV12Test {
         assertTrue(home, home.contains("No more photo-size rejection."));
         assertTrue(home, home.contains("EXACT SIZE, FIRST TIME"));
         assertTrue(home, home.contains("Make file"));
-        assertTrue(home, home.contains(" - V2.2"));
+        assertTrue(home, home.contains(" - V2.3"));
         assertTrue(home, home.contains("Exam presets"));
         assertTrue(home, home.contains("All examination presets"));
         boolean closeFound = false, chevronFound = false;
@@ -366,7 +366,7 @@ public class UiV12Test {
             "/home/hatch/workspace/formmitra-app/AndroidManifest.xml")), "UTF-8");
         assertFalse(manifest.contains("android.media.action.IMAGE_CAPTURE"));
         assertTrue(manifest.contains("android.permission.CAMERA"));
-        assertTrue(manifest.contains("android:versionName=\"2.2\""));
+        assertTrue(manifest.contains("android:versionName=\"2.3\""));
         System.out.println("IN-APP CAMERA + PERMISSION ONBOARDING OK");
     }
 }

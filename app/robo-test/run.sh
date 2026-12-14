@@ -13,4 +13,4 @@ java -Drobolectric.dependency.repo.id=central \
   -Drobolectric.dependency.dir=$HOME/workspace/tools/android-build/robo-deps \
   -cp "robo-test/classes:$CP" org.junit.runner.JUnitCore \
   com.formmitra.app.FormMitraTest com.formmitra.app.FeatureTest \
-  com.formmitra.app.JobsTest com.formmitra.app.UiV12Test
+  com.formmitra.app.JobsTest com.formmitra.app.UiV12Test com.formmitra.app.NotificationTest

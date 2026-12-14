@@ -101,7 +101,11 @@ Requires the local JDK + Android SDK under `~/workspace/tools/android-build`.
   countdown, posts, qualification, fee and advertisement number, and carries a
   verify-on-official-notice disclaimer.
 - Category filter (West Bengal/SSC/Bank/Railway/Police/Saved), qualification
-  filter, search, bookmark (local), reminder notification 2 days before last
+  filter, search, bookmark (local), bell alert on each job card, branded
+  new-job notification popups from a background feed check (about every
+  6 hours, silent first baseline, duplicates suppressed), last-date-change
+  notifications for saved/alert jobs with the reminder moved automatically,
+  and a closing reminder notification 2 days before last
   date at 9 AM (local AlarmManager, no server), and linked photo/signature
   preset buttons on the detail screen.
 - Feed: `data/jobs.json`, hosted at

@@ -6,7 +6,7 @@ FormMitra prepares photos and signatures at the exact pixel size, KB range and D
 
 - Website & download: https://formmitra-app.pages.dev/
 - Documentation: https://formmitra-app.pages.dev/docs.html
-- Current release: Android v2.2
+- Current release: Android v2.3
 - Developer: Saptarshi Ghosh
 
 ## Features
@@ -15,7 +15,7 @@ FormMitra prepares photos and signatures at the exact pixel size, KB range and D
 - Exact pixel + KB fitting with DPI metadata and a validation screen
 - In-app camera, aspect-locked crop, background whitening, signature cleaning
 - Sticky search and filters in Form Tools and Jobs
-- Sarkari jobs dashboard: closing-soon list, category chart, bookmarks, reminders, official apply links
+- Sarkari jobs dashboard: closing-soon list, category chart, bookmarks, job-card bell alerts, branded new-job/last-date notification popups, official apply links
 - Private by design: photo/signature processing is on-device and never uploaded
 
 ## Repository layout

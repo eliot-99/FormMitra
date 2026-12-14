@@ -132,7 +132,7 @@ public class JobsTest {
         assertTrue(t2.toString().contains("Make photo"));
         assertTrue(t2.toString().contains("Make signature"));
         assertTrue(t2.toString().contains("Disclaimer"));
-        assertTrue(t2.toString().contains("Remind me"));
+        assertTrue(t2.toString().contains("Set alert"));
         shot(root, "job-detail.png");
         System.out.println("JOBS UI detail OK: " + first.getTitle());
     }

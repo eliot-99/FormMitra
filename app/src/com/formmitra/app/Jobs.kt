@@ -115,7 +115,10 @@ object Jobs {
         if (whenCal.timeInMillis <= System.currentTimeMillis()) {
             whenCal.timeInMillis = System.currentTimeMillis() + 60_000L
         }
-        val intent = Intent(ctx, ReminderReceiver::class.java).apply {
+        val intent = JobNotifications.putJobExtras(
+            Intent(ctx, ReminderReceiver::class.java), job
+        ).apply {
+            // Legacy extras keep already-scheduled reminders readable.
             putExtra("title", job.title)
             putExtra("org", job.org)
             putExtra("lastDate", job.lastDate)
@@ -149,14 +152,7 @@ object Jobs {
     }
 
     fun ensureChannel(ctx: Context) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            if (nm.getNotificationChannel("job-reminders") == null) {
-                nm.createNotificationChannel(NotificationChannel(
-                    "job-reminders", "Job last-date reminders",
-                    NotificationManager.IMPORTANCE_DEFAULT))
-            }
-        }
+        JobNotifications.ensureChannels(ctx)
     }
 
     val BUNDLED_JSON: String = """{
