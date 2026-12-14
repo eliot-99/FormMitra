@@ -304,7 +304,7 @@ class MainActivity : Activity() {
         } else {
             bar.addView(logoLockup(36))
             // Version sits beside the lockup, vertically centred with it.
-            bar.addView(tv(" - V2.3", 15f, sub, true).apply {
+            bar.addView(tv(" - V2.4", 15f, sub, true).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 includeFontPadding = false
                 layoutParams = LinearLayout.LayoutParams(
@@ -343,7 +343,11 @@ class MainActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         shell.addView(bottomBar)
         setContentView(shell)
-        JobNotifications.scheduleChecks(this, runSoon = true)
+        // Background job scheduling must never block or crash startup.
+        window.decorView.post {
+            try { JobNotifications.scheduleChecks(this, runSoon = true) }
+            catch (e: Throwable) { }
+        }
         val openJobs = intent?.getBooleanExtra("openJobs", false) == true
         val shared = intent?.action == Intent.ACTION_SEND
         if (handleJobIntent(intent)) {

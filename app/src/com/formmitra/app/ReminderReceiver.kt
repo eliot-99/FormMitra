@@ -6,7 +6,9 @@ import android.content.Intent
 
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val job = JobNotifications.jobFromIntent(intent) ?: return
-        JobNotifications.showReminder(context, job)
+        try {
+            val job = JobNotifications.jobFromIntent(intent) ?: return
+            JobNotifications.showReminder(context, job)
+        } catch (e: Throwable) { }
     }
 }

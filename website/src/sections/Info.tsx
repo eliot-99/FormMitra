@@ -212,7 +212,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-gray-300 pt-6 mt-8">
-          <span>© {new Date().getFullYear()} FormMitra · Android v2.3</span>
+          <span>© {new Date().getFullYear()} FormMitra · Android v2.4</span>
           <a href="/docs.html">Docs</a>
           <a
             href="https://github.com/eliot-99/FormMitra"

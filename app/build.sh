@@ -40,5 +40,5 @@ if [ ! -f build/formmitra.keystore ]; then
 fi
 "$BT/apksigner" sign --min-sdk-version 26 --v1-signing-enabled true --v2-signing-enabled true \
   --v3-signing-enabled true --ks build/formmitra.keystore --ks-pass "pass:$FORMMITRA_KS_PASS" \
-  --key-pass "pass:$FORMMITRA_KEY_PASS" --out dist/FormMitra-v2.3.apk build/app-aligned.apk
-"$BT/apksigner" verify dist/FormMitra-v2.3.apk && ls -lh dist/FormMitra-v2.3.apk
+  --key-pass "pass:$FORMMITRA_KEY_PASS" --out dist/FormMitra-v2.4.apk build/app-aligned.apk
+"$BT/apksigner" verify dist/FormMitra-v2.4.apk && ls -lh dist/FormMitra-v2.4.apk

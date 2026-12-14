@@ -49,6 +49,10 @@ object JobNotifications {
     private val teal = 0xFF087F5B.toInt()
 
     fun ensureChannels(ctx: Context) {
+        try { ensureChannelsInner(ctx) } catch (e: Throwable) { }
+    }
+
+    private fun ensureChannelsInner(ctx: Context) {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (nm.getNotificationChannel(CHANNEL_NEW_JOBS) == null) {
@@ -92,12 +96,17 @@ object JobNotifications {
 
     /** Schedule the recurring check and one prompt check after app open/boot. */
     fun scheduleChecks(ctx: Context, runSoon: Boolean = false) {
+        // Never let background scheduling crash app startup (v2.3 regression).
+        try { scheduleChecksInner(ctx, runSoon) } catch (e: Throwable) { }
+    }
+
+    private fun scheduleChecksInner(ctx: Context, runSoon: Boolean) {
         ensureChannels(ctx)
         val scheduler = ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
         val component = ComponentName(ctx, JobCheckService::class.java)
         if (scheduler.getPendingJob(PERIODIC_JOB_ID) == null) {
             val periodic = JobInfo.Builder(PERIODIC_JOB_ID, component)
-                .setPeriodic(TimeUnit.HOURS.toMillis(6), TimeUnit.HOURS.toMillis(1))
+                .setPeriodic(TimeUnit.HOURS.toMillis(6))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setPersisted(true)
                 .build()
@@ -108,7 +117,6 @@ object JobNotifications {
                 .setMinimumLatency(TimeUnit.SECONDS.toMillis(20))
                 .setOverrideDeadline(TimeUnit.MINUTES.toMillis(15))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPersisted(true)
                 .build()
             scheduler.schedule(oneOff)
         }
@@ -152,6 +160,10 @@ object JobNotifications {
      */
     @Synchronized
     fun processFetched(ctx: Context, jobs: List<Job>, notify: Boolean): Int {
+        return try { processFetchedInner(ctx, jobs, notify) } catch (e: Throwable) { 0 }
+    }
+
+    private fun processFetchedInner(ctx: Context, jobs: List<Job>, notify: Boolean): Int {
         ensureChannels(ctx)
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val current = jobs.associateBy { fingerprint(it) }
@@ -443,7 +455,7 @@ object JobNotifications {
             append(job.qualification.ifBlank { "Check eligibility in the official notice" })
             if (job.fee.isNotBlank()) append("  •  Fee: ${job.fee}")
         }
-        val notification = brandedNotification(
+        val notification = try { brandedNotification(
             ctx = ctx,
             channelId = CHANNEL_NEW_JOBS,
             eyebrow = eyebrow,
@@ -454,7 +466,7 @@ object JobNotifications {
             secondaryLabel = if (isSaved) "Saved ✓" else "Save job",
             secondaryIntent = savePendingIntent(ctx, job),
             group = GROUP_NEW_JOBS
-        )
+        ) } catch (e: Throwable) { plainNotification(ctx, CHANNEL_NEW_JOBS, headline, job) }
         return try {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.notify(notificationId(job, CHANNEL_NEW_JOBS), notification)
@@ -466,7 +478,7 @@ object JobNotifications {
         if (!notificationsAllowed(ctx, CHANNEL_REMINDERS)) return false
         val body = "Your saved application window is closing. " +
             "Check eligibility and apply only through the official website."
-        val notification = brandedNotification(
+        val notification = try { brandedNotification(
             ctx = ctx,
             channelId = CHANNEL_REMINDERS,
             eyebrow = "FORMMITRA  •  LAST-DATE REMINDER",
@@ -476,12 +488,24 @@ object JobNotifications {
             primaryLabel = "View job",
             secondaryLabel = "Apply official",
             secondaryIntent = applyPendingIntent(ctx, job)
-        )
+        ) } catch (e: Throwable) { plainNotification(ctx, CHANNEL_REMINDERS, "Last date near: " + job.org, job) }
         return try {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.notify(notificationId(job, CHANNEL_REMINDERS), notification)
             true
         } catch (e: Exception) { false }
+    }
+
+    /** Fallback if the branded RemoteViews layout fails on a device. */
+    private fun plainNotification(ctx: Context, channelId: String, headline: String, job: Job): Notification {
+        ensureChannels(ctx)
+        return builder(ctx, channelId)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(headline)
+            .setContentText("${job.title} — ${job.org}. Last date ${fmtDate(job.lastDate)}.")
+            .setContentIntent(detailPendingIntent(ctx, job, channelId.hashCode()))
+            .setAutoCancel(true)
+            .build()
     }
 
     private fun showSummary(ctx: Context, jobs: List<Job>) {
@@ -521,12 +545,17 @@ class JobCheckService : JobService() {
 
     override fun onStartJob(params: JobParameters?): Boolean {
         worker = Thread {
-            val fresh = Jobs.fetchRemote(applicationContext)
-            val success = fresh != null
-            if (fresh != null) {
-                JobNotifications.processFetched(applicationContext, fresh, notify = true)
+            var success = false
+            try {
+                val fresh = Jobs.fetchRemote(applicationContext)
+                success = fresh != null
+                if (fresh != null) {
+                    JobNotifications.processFetched(applicationContext, fresh, notify = true)
+                }
+            } catch (e: Throwable) {
+            } finally {
+                try { jobFinished(params, !success) } catch (e: Throwable) { }
             }
-            jobFinished(params, !success)
         }.apply { start() }
         return true
     }
@@ -539,20 +568,24 @@ class JobCheckService : JobService() {
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED ||
-            intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
-            JobNotifications.scheduleChecks(context, runSoon = true)
-        }
+        try {
+            if (intent.action == Intent.ACTION_BOOT_COMPLETED ||
+                intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+                JobNotifications.scheduleChecks(context, runSoon = true)
+            }
+        } catch (e: Throwable) { }
     }
 }
 
 class NotificationActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != JobNotifications.ACTION_SAVE_JOB) return
-        val job = JobNotifications.jobFromIntent(intent) ?: return
-        if (!Jobs.bookmarks(context).contains(job.id)) {
-            Jobs.toggleBookmark(context, job.id)
-        }
-        JobNotifications.showNewJob(context, job, saved = true)
+        try {
+            if (intent.action != JobNotifications.ACTION_SAVE_JOB) return
+            val job = JobNotifications.jobFromIntent(intent) ?: return
+            if (!Jobs.bookmarks(context).contains(job.id)) {
+                Jobs.toggleBookmark(context, job.id)
+            }
+            JobNotifications.showNewJob(context, job, saved = true)
+        } catch (e: Throwable) { }
     }
 }

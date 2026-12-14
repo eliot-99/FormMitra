@@ -27,12 +27,12 @@ export function Apk() {
   return (
     <a
       className="btn primary"
-      href="/download/FormMitra-v2.3.apk"
+      href="/download/FormMitra-v2.4.apk"
       download
-      aria-label="Download FormMitra Android app version 2.3 APK"
+      aria-label="Download FormMitra Android app version 2.4 APK"
     >
       <Download />
-      Download APK · v2.3
+      Download APK · v2.4
     </a>
   );
 }
